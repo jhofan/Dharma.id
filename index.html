@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Dharma.id | Belajar Empati, Menjalankan Dharma</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Leaflet CSS untuk Peta Interaktif -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- EmailJS Library -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar" id="navbar">
+    <div class="logo">Dharma<span>.id</span></div>
+    <div class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></div>
+    <div class="nav-links" id="navLinks">
+        <a data-nav="beranda" class="active-nav">Beranda</a>
+        <a data-nav="artikel">Artikel</a>
+        <a data-nav="simulasi">Simulasi Dharma</a>
+        <a data-nav="video">Video Harmoni</a>
+        <a data-nav="cerita">Cerita Kamu</a>
+        <a data-nav="peta">Peta Harmoni</a>
+    </div>
+</nav>
+
+<!-- HALAMAN BERANDA -->
+<div id="beranda-page" class="page">
+    <div class="container">
+        <div class="hero">
+            <div class="hero-text">
+                <h1>Belajar Empati, <br>Menjalankan Dharma</h1>
+                <p>Dirancang oleh generasi muda sebagai langkah nyata menghadapi intoleransi. Latih keberanian moral dan kebijaksanaanmu melalui skenario kehidupan nyata.</p>
+                <button class="btn-primary" id="heroSimulasiBtn">Mulai Perjalanan Dharma</button>
+            </div>
+            <div class="hero-illustration">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Welcome_to_Manado_Sign.jpg/640px-Welcome_to_Manado_Sign.jpg" alt="Toleransi Manado" style="width:100%; border-radius: 1.5rem; object-fit: cover; height: 200px;">
+                <p style="margin-top: 12px;">🌿 Kebenaran · Empati · Tanggung Jawab Moral</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">✨ Fitur Utama</h2>
+        <div class="card-grid" id="previewFiturGrid"></div>
+
+        <h2 class="section-title">📖 Artikel Pilihan</h2>
+        <div class="card-grid" id="previewArtikelList"></div>
+        <div style="text-align: center; margin: 1rem 0 2rem;">
+            <button class="btn-secondary" id="lihatSemuaArtikelBtn" style="background: var(--primary); color: white;">Lihat Semua Artikel →</button>
+        </div>
+
+        <div class="teaser-preview">
+            <div><i class="fas fa-random" style="font-size: 2rem; margin-right: 1rem;"></i> <strong>20+ Skenario Acak</strong> — Pengalaman berbeda setiap saat</div>
+            <div><i class="fas fa-map-marked-alt" style="font-size: 2rem; margin-right: 0.5rem;"></i> <strong>Peta Harmoni Interaktif</strong> — Jelajahi lokasi toleransi</div>
+        </div>
+    </div>
+</div>
+
+<!-- HALAMAN ARTIKEL -->
+<div id="artikel-page" class="page hidden-page">
+    <div class="container">
+        <h1 class="section-title">📚 Semua Artikel</h1>
+        <div class="card-grid" id="fullArtikelGrid"></div>
+    </div>
+</div>
+
+<!-- HALAMAN SIMULASI DHARMA -->
+<div id="simulasi-page" class="page hidden-page">
+    <div class="container">
+        <div class="simulasi-header">
+            <h1 class="section-title">🧘 Latihan Dharma</h1>
+            <div class="dharma-score-panel" id="dharmaScorePanel">
+                <div class="score-display">
+                    <i class="fas fa-star-of-life"></i>
+                    <span>Skor Dharma: <strong id="totalDharmaScore">0</strong></span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-label" id="progressLabel">Skenario 1 dari 10</div>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="progressBarFill" style="width: 10%;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p>Hadapi skenario berikut dengan bijaksana. Setiap pilihan mencerminkan nilai dharma dalam dirimu. Skenario akan muncul secara acak!</p>
+        <div id="simulasiContainer"></div>
+        <div class="simulasi-navigation" id="simulasiNav" style="display: none;">
+            <button id="nextScenarioBtn" class="btn-primary"><i class="fas fa-arrow-right"></i> Lanjut ke Skenario Berikutnya</button>
+            <button id="restartSimulasiBtn" class="btn-secondary"><i class="fas fa-redo-alt"></i> Ulangi Simulasi</button>
+            <button id="backToHomeBtn" class="btn-secondary"><i class="fas fa-home"></i> Kembali ke Beranda</button>
+        </div>
+        <div id="simulasiSummary" class="simulasi-summary hidden-page">
+            <div class="summary-card">
+                <i class="fas fa-crown"></i>
+                <h2>Perjalanan Dharma Selesai!</h2>
+                <div class="final-score" id="finalScoreDisplay"></div>
+                <div class="final-rank" id="finalRankDisplay"></div>
+                <p class="wisdom-message">Setiap pilihan adalah cerminan dirimu. Teruslah belajar dan tumbuh menjadi pribadi yang membawa kedamaian bagi Indonesia.</p>
+                <div class="summary-buttons">
+                    <button id="summaryRestartBtn" class="btn-primary"><i class="fas fa-redo-alt"></i> Mulai Lagi</button>
+                    <button id="summaryHomeBtn" class="btn-secondary"><i class="fas fa-home"></i> Kembali ke Beranda</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- HALAMAN VIDEO HARMONI -->
+<div id="video-page" class="page hidden-page">
+    <div class="container">
+        <h1 class="section-title">🎬 Video Harmoni</h1>
+        <p>Klik thumbnail untuk menonton konten inspiratif di platform eksternal (YouTube/TikTok).</p>
+        <div class="video-grid" id="videoGrid"></div>
+    </div>
+</div>
+
+<!-- HALAMAN CERITA PENGGUNA -->
+<div id="cerita-page" class="page hidden-page">
+    <div class="container">
+        <h1 class="section-title">📝 Bagikan Cerita Toleransimu</h1>
+        <p>Pengalaman nyata Anda bisa menginspirasi dan menjadi bahan pembelajaran empati bagi banyak orang. Cerita Anda juga akan dikirimkan ke tim Dharma.id.</p>
+        
+        <div class="story-form-container">
+            <form id="storyForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Nama (Opsional)</label>
+                    <input type="text" id="storyName" placeholder="Misal: Andi, atau biarkan kosong untuk anonim" maxlength="50">
+                    <small>Kosongkan jika ingin anonim</small>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email (Opsional) - Untuk konfirmasi</label>
+                    <input type="email" id="storyEmail" placeholder="email@contoh.com" maxlength="100">
+                    <small>Kosongkan jika tidak ingin menerima balasan</small>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-pen-fancy"></i> Cerita Pengalaman *</label>
+                    <textarea id="storyText" rows="5" placeholder="Ceritakan pengalamanmu tentang toleransi, konflik sosial, atau perbedaan di lingkunganmu..." maxlength="1500" required></textarea>
+                    <small>Maksimal 1500 karakter. Cerita akan diubah menjadi skenario simulasi empati.</small>
+                </div>
+                <button type="submit" class="btn-primary" id="submitStoryBtn"><i class="fas fa-paper-plane"></i> Kirim Cerita</button>
+            </form>
+            <div id="storyNotification" class="notification"></div>
+        </div>
+
+        <div class="story-list" id="storyListContainer">
+            <h3><i class="fas fa-history"></i> Cerita yang Telah Dibagikan</h3>
+            <div id="storyList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- HALAMAN PETA HARMONI INTERAKTIF (FITUR BARU) -->
+<div id="peta-page" class="page hidden-page">
+    <div class="container">
+        <h1 class="section-title">🗺️ Peta Harmoni Interaktif</h1>
+        <p>Jelajahi lokasi-lokasi yang menjadi bukti nyata toleransi dan harmoni sosial di Indonesia. Klik setiap marker untuk belajar dari cerita inspiratif di baliknya.</p>
+        <div id="harmonyMap" style="height: 500px; width: 100%; border-radius: 1.5rem; margin: 1.5rem 0; z-index: 1;"></div>
+        <div class="teaser-preview" style="margin-top: 1rem;">
+            <div><i class="fas fa-hand-peace"></i> <strong>Belajar dari Lokasi Nyata</strong> — Setiap titik memiliki cerita toleransi</div>
+            <div><i class="fas fa-link"></i> <strong>Terhubung dengan Simulasi & Artikel</strong> — Klik tombol untuk belajar lebih dalam</div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>🌿 Dharma.id — Belajar Empati, Menjalankan Dharma | Dirancang oleh generasi muda untuk Indonesia yang lebih toleran</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
